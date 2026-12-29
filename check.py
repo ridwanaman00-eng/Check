@@ -12,9 +12,10 @@ def h(s):
     return hashlib.sha256(s.encode()).hexdigest()[:16]
 
 def tg(msg):
-    requests.post(
+    r = requests.post(
         f"https://api.telegram.org/bot{TOKEN}/sendMessage",
         data={"chat_id": CHAT, "text": msg})
+    print("telegram:", r.status_code, r.text)
 
 def cookies():
     out = []
@@ -41,6 +42,7 @@ with sync_playwright() as p:
     b.close()
 
 rounds = sorted(set(re.findall(r"Round \d+\s*[—-]\s*[^\n]+", text)))
+print("rounds found:", len(rounds))
 
 if not rounds:
     if not state["logged_out"]:
